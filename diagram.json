@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-mini", "id": "bb1", "top": -11, "left": -223.2, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": 4, "left": 155.82, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -166.4,
+      "left": -90.4,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.1", "bb1:17b.j", "black", [ "h0" ] ],
+    [ "esp:5V", "bb1:16b.j", "red", [ "h0" ] ],
+    [ "lcd1:VCC", "bb1:16b.h", "red", [ "h0" ] ],
+    [ "lcd1:GND", "bb1:17b.h", "black", [ "h0" ] ],
+    [ "esp:21", "lcd1:SDA", "green", [ "h-225.56", "v-192" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h0" ] ],
+    [ "pir1:VCC", "bb1:16b.i", "red", [ "v144", "h-288", "v-9.6" ] ],
+    [ "pir1:GND", "bb1:17b.i", "black", [ "v124.8", "h-269.06" ] ],
+    [ "pir1:OUT", "esp:17", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
